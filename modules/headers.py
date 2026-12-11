@@ -255,12 +255,7 @@ class HeaderScanner:
                 "Kişisel veya oturum verisi içeren yanıtlarda Cache-Control: no-store kullanılmalı.",
                 [_hdr_cmd(a, url, "cache-control")])
 
-        # Eskimiş başlıklar
-        xxp = h.get("X-XSS-Protection")
-        if xxp and xxp.strip().startswith("1"):
-            add("HDR-100", "info", "X-XSS-Protection etkin (eskimiş, yan etki yaratabilir)",
-                f"X-XSS-Protection: {xxp}", "Başlık kaldırılmalı veya 0 yapılmalı; koruma CSP ile sağlanmalı.",
-                [_hdr_cmd(a, url, "x-xss-protection")])
+        # Eskimiş başlıklar (X-XSS-Protection etkin olması bulgu sayılmaz)
         for name in ("Expect-CT", "Public-Key-Pins"):
             if h.get(name):
                 add("HDR-101", "info", f"Eskimiş başlık kullanılıyor ({name})", f"{name}: {h.get(name)[:150]}",
